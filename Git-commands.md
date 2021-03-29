@@ -125,3 +125,28 @@ to remove cached datas run this
 ```bash
 git rm -r --cached .
 ```
+## Merge two branches into a new feature branch
+If you need to merge two branches but you're not sure the code is working just follow these steps
+First create a new feature branch, run this
+```bash
+git flow feature start adsShop
+```
+Then merge the first branch, if you have it up to date with the remote just run this:
+```bash
+git merge feature/adsFrontEnd
+```
+If not then first run this:
+```bash
+git checkout feature/adsBackEnd
+git pull
+git checkout feature/adsShop
+```
+Then just run the first command
+Repeat it on both branches
+Once you're done you'll need to delete the branches you've merged:
+```bash
+git branch -d feature/adsBackEnd
+git branch -d feature/adsFrontEnd
+git remote update origin --prune
+```
+
